@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <!-- Link to our CSS file located in static/ directory -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Task Manager</h1>
+        <p class="subtitle">Full-Stack Python + JavaScript App</p>
+
+        <!-- Form to add new tasks -->
+        <form id="task-form" class="task-form">
+            <input
+                type="text"
+                id="task-input"
+                placeholder="What needs to be done?"
+                required
+                autocomplete="off"
+            />
+            <button type="submit" id="add-btn">Add Task</button>
+        </form>
+
+        <!-- Container for list of tasks -->
+        <ul id="task-list" class="task-list">
+            <!-- Dynamic task items will be populated here via JavaScript -->
+        </ul>
+    </div>
+
+    <!-- Link to our JavaScript file located in static/ directory -->
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
