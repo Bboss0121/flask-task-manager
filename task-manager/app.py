@@ -1,3 +1,4 @@
+import os
 # Flask: The web framework that receives incoming HTTP requests and sends responses.
 # render_template: Loads HTML files from the 'templates/' directory.
 # request: Contains data sent by the browser (e.g., JSON payloads from fetch requests).
@@ -103,4 +104,4 @@ def delete_task(task_id):
     return jsonify({"message": "Task deleted successfully"})
 
 if __name__ == '__main__':
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
